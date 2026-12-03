@@ -1,6 +1,16 @@
 import { WaterType } from '../types';
 
 const GEMINI_KEY_STORAGE = 'tsurilog_gemini_api_key';
+const GEMINI_MODEL_STORAGE = 'tsurilog_gemini_model';
+
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+
+export const GEMINI_MODEL_OPTIONS = [
+  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（おすすめ・高速＆高精度）' },
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite（最速・軽量）' },
+  { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen（高精度）' },
+  { id: 'gemini-4-neon', label: 'Gemini 4 Neon（最高精度）' }
+] as const;
 
 export function getStoredGeminiKey(): string {
   return localStorage.getItem(GEMINI_KEY_STORAGE) || '';
@@ -15,6 +25,19 @@ export function setStoredGeminiKey(key: string): void {
   }
 }
 
+export function getStoredGeminiModel(): string {
+  return localStorage.getItem(GEMINI_MODEL_STORAGE) || DEFAULT_GEMINI_MODEL;
+}
+
+export function setStoredGeminiModel(model: string): void {
+  const trimmed = model.trim();
+  if (trimmed) {
+    localStorage.setItem(GEMINI_MODEL_STORAGE, trimmed);
+  } else {
+    localStorage.removeItem(GEMINI_MODEL_STORAGE);
+  }
+}
+
 export interface AiFishSuggestion {
   species: string;
   waterType: WaterType;
@@ -22,7 +45,11 @@ export interface AiFishSuggestion {
   comment: string;
 }
 
-export async function analyzeCatchPhotoWithGemini(photoDataUrl: string, apiKey: string): Promise<AiFishSuggestion> {
+export async function analyzeCatchPhotoWithGemini(
+  photoDataUrl: string,
+  apiKey: string,
+  model: string = getStoredGeminiModel()
+): Promise<AiFishSuggestion> {
   const match = photoDataUrl.match(/^data:(image\/\w+);base64,(.+)$/);
   if (!match) {
     throw new Error('画像データの形式が正しくありません');
@@ -40,7 +67,7 @@ export async function analyzeCatchPhotoWithGemini(photoDataUrl: string, apiKey: 
 }`;
 
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

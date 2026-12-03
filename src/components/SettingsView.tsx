@@ -2,7 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Download, Upload, FileSpreadsheet, Sparkles, Database, Smartphone, CheckCircle2 } from 'lucide-react';
 import { CatchRecord } from '../types';
 import { estimateStorageMB, exportCatchesToCsv, exportCatchesToJson, importCatches } from '../lib/db';
-import { getStoredGeminiKey, setStoredGeminiKey } from '../lib/ai';
+import {
+  GEMINI_MODEL_OPTIONS,
+  getStoredGeminiKey,
+  getStoredGeminiModel,
+  setStoredGeminiKey,
+  setStoredGeminiModel
+} from '../lib/ai';
 import { calculateTideInfo } from '../lib/tide';
 
 interface SettingsViewProps {
@@ -24,6 +30,7 @@ function createSampleSvgPhoto(title: string, bg1: string, bg2: string): string {
 
 export const SettingsView: React.FC<SettingsViewProps> = ({ records, onReload }) => {
   const [geminiKey, setGeminiKey] = useState(getStoredGeminiKey());
+  const [geminiModel, setGeminiModel] = useState(getStoredGeminiModel());
   const [storageMb, setStorageMb] = useState('-');
   const [toast, setToast] = useState('');
 
@@ -38,7 +45,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ records, onReload })
 
   const handleSaveKey = () => {
     setStoredGeminiKey(geminiKey);
-    showToast(geminiKey.trim() ? 'Gemini APIキーを端末内に保存したにゃ！' : 'APIキーを削除したにゃ');
+    setStoredGeminiModel(geminiModel);
+    showToast(
+      geminiKey.trim()
+        ? `AI設定を保存したにゃ！（モデル: ${geminiModel}）`
+        : 'APIキーを削除したにゃ'
+    );
   };
 
   const handleImportJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -182,8 +194,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ records, onReload })
             placeholder="AIza..."
           />
         </div>
+        <div className="field">
+          <label>使用モデル</label>
+          <select value={geminiModel} onChange={(e) => setGeminiModel(e.target.value)}>
+            {GEMINI_MODEL_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
         <button type="button" className="primary-btn" onClick={handleSaveKey}>
-          APIキーを保存
+          AI設定を保存
         </button>
       </div>
 

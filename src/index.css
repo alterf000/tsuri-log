@@ -552,7 +552,7 @@ button, input, textarea {
   color: #64748b;
 }
 
-.field input, .field textarea {
+.field input, .field textarea, .field select {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -562,7 +562,7 @@ button, input, textarea {
   outline: none;
 }
 
-.field input:focus, .field textarea:focus {
+.field input:focus, .field textarea:focus, .field select:focus {
   border-color: var(--salt);
 }
 
