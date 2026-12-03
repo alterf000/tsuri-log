@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="fish" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Waves -->
+  <path d="M40 370 Q100 330 160 370 T280 370 T400 370 T472 370" fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" opacity="0.5"/>
+  <path d="M40 415 Q100 375 160 415 T280 415 T400 415 T472 415" fill="none" stroke="#7dd3fc" stroke-width="14" stroke-linecap="round" opacity="0.35"/>
+  <!-- Fish -->
+  <path d="M135 235 C185 155 300 145 385 215 C300 285 185 275 135 235 Z" fill="url(#fish)"/>
+  <path d="M145 235 L82 175 L96 235 L82 295 Z" fill="#e0f2fe"/>
+  <path d="M235 170 L275 130 L288 178 Z" fill="#bae6fd"/>
+  <circle cx="328" cy="210" r="13" fill="#0f172a"/>
+  <circle cx="332" cy="206" r="4" fill="#ffffff"/>
+  <!-- Pin badge -->
+  <circle cx="390" cy="126" r="42" fill="#f59e0b"/>
+  <circle cx="390" cy="126" r="16" fill="#ffffff"/>
+</svg>
