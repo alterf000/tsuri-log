@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+ORIGIN_URL=$(git remote get-url origin)
 npm run build
 
 GH_ID=$(gh api user --jq '.id')
@@ -17,7 +18,7 @@ git config user.name "$GH_LOGIN"
 git config user.email "${GH_ID}+${GH_LOGIN}@users.noreply.github.com"
 git add -A
 git commit -m "Deploy TsuriLog PWA ($(date -Iseconds))"
-git remote add origin https://github.com/alterf000/tsuri-log.git
+git remote add origin "$ORIGIN_URL"
 git -c credential.helper='!gh auth git-credential' push -f origin gh-pages
 
-echo "Deployed to https://alterf000.github.io/tsuri-log/"
+echo "Deployed to GitHub Pages (origin: $ORIGIN_URL)"
